@@ -1,0 +1,43 @@
+name: Publish Catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "skills/**"
+      - "revoked.json"
+      - "scripts/build-catalog.mjs"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    name: Build & commit SHA-256 catalog.json
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Scan skills before publishing
+        run: node scripts/scan-skills.mjs
+
+      - name: Generate catalog.json
+        run: node scripts/build-catalog.mjs --out catalog.json
+
+      - name: Commit catalog.json if changed
+        run: |
+          if git diff --quiet catalog.json; then
+            echo "catalog.json is unchanged."
+            exit 0
+          fi
+          git config user.name "coody-bot"
+          git config user.email "augusto@coody.me"
+          git add catalog.json
+          git commit -m "chore(catalog): update SHA-256 skill catalog [skip ci]"
+          git push

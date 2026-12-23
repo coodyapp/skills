@@ -1,0 +1,37 @@
+name: Security Scan
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    # Daily rescan of all existing skills against updated rules.
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: Static skill scan & tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (no scripts executed)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run zero-execution static security scanner
+        run: node scripts/scan-skills.mjs
+
+      - name: Run scanner and catalog tests
+        run: node --test tests/scan-skills.test.mjs
+
+      - name: Verify catalog builds cleanly
+        run: node scripts/build-catalog.mjs --out /tmp/catalog.json
