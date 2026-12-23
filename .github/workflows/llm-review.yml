@@ -1,0 +1,71 @@
+name: LLM Semantic Review
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  llm-review:
+    name: Isolated LLM semantic review
+    # Never expose repository secrets to fork PRs; deterministic scan still runs.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR (no code executed)
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run isolated semantic review
+        id: review
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          node scripts/llm-review.mjs > /tmp/llm-verdict.json
+          cat /tmp/llm-verdict.json
+
+      - name: Post verdict comment on PR
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs")
+            let report = { verdict: "review", summary: "LLM review did not emit a report.", findings: [] }
+            try {
+              report = JSON.parse(fs.readFileSync("/tmp/llm-verdict.json", "utf8"))
+            } catch {}
+            const badge =
+              report.verdict === "pass" ? "PASS" :
+              report.verdict === "block" ? "BLOCK" :
+              report.verdict === "skipped" ? "SKIPPED" : "REVIEW"
+            const lines = [
+              `### Isolated LLM Security Review: **${badge}**`,
+              "",
+              report.summary || "",
+            ]
+            if (Array.isArray(report.findings) && report.findings.length) {
+              lines.push("", "| Severity | File | Reason |", "| --- | --- | --- |")
+              for (const f of report.findings) {
+                lines.push(`| ${f.severity} | \`${f.file}\` | ${f.reason} |`)
+              }
+            }
+            lines.push("", "_Automated advisory check. Human CODEOWNER approval is still required._")
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: lines.join("\n"),
+            })
+            if (report.verdict === "block") {
+              core.setFailed("LLM semantic review returned verdict: block")
+            }
