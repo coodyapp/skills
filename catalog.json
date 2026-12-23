@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "https://github.com/coodyapp/skills",
-  "commit": "uncommitted",
+  "commit": "3c6f28995d47dae6741f289dbf1b5d4c8ce046d2",
   "rankingPolicy": "curated-no-telemetry",
   "revoked": [],
   "skills": [
@@ -17,7 +17,7 @@
         "handoff",
         "context"
       ],
-      "commit": "uncommitted",
+      "commit": "3c6f28995d47dae6741f289dbf1b5d4c8ce046d2",
       "sha256": "17f83556c647b907dfd4fa76fcfcb6c7eb47d04fd86f882d2cdccd95092751ae",
       "files": [
         {
@@ -26,8 +26,8 @@
           "sha256": "aa68660ddd13a0b0e8f0786ae1dc81ffbfa783a4b8f004c24b0db01518d0a6f7"
         }
       ],
-      "url": "https://github.com/coodyapp/skills/tree/uncommitted/skills/agent-handoff",
-      "rawSkillMd": "https://raw.githubusercontent.com/coodyapp/skills/uncommitted/skills/agent-handoff/SKILL.md"
+      "url": "https://github.com/coodyapp/skills/tree/3c6f28995d47dae6741f289dbf1b5d4c8ce046d2/skills/agent-handoff",
+      "rawSkillMd": "https://raw.githubusercontent.com/coodyapp/skills/3c6f28995d47dae6741f289dbf1b5d4c8ce046d2/skills/agent-handoff/SKILL.md"
     },
     {
       "slug": "trace-a-regression",
@@ -41,7 +41,7 @@
         "testing",
         "regression"
       ],
-      "commit": "uncommitted",
+      "commit": "3c6f28995d47dae6741f289dbf1b5d4c8ce046d2",
       "sha256": "9e2a2ac402a4f17169c22981722f4c9b2caa502607fd9d7610bb85d4bd177ae5",
       "files": [
         {
@@ -50,8 +50,8 @@
           "sha256": "868aceb0d83b7a57332df1cb0d6889b212715497ebe8d780ac5a03a9bae541aa"
         }
       ],
-      "url": "https://github.com/coodyapp/skills/tree/uncommitted/skills/trace-a-regression",
-      "rawSkillMd": "https://raw.githubusercontent.com/coodyapp/skills/uncommitted/skills/trace-a-regression/SKILL.md"
+      "url": "https://github.com/coodyapp/skills/tree/3c6f28995d47dae6741f289dbf1b5d4c8ce046d2/skills/trace-a-regression",
+      "rawSkillMd": "https://raw.githubusercontent.com/coodyapp/skills/3c6f28995d47dae6741f289dbf1b5d4c8ce046d2/skills/trace-a-regression/SKILL.md"
     }
   ]
 }
